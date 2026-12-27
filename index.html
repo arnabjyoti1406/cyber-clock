@@ -190,6 +190,31 @@
       from { left: 110%; }
       to { left: -25%; }
     }
+
+    /* Instagram handle badge */
+    .insta-handle {
+      position: fixed;
+      bottom: 14px;
+      right: 20px;
+      z-index: 8;
+      font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+      letter-spacing: 0.14em;
+      color: rgba(255, 42, 133, 0.85);
+      text-shadow: 0 0 8px rgba(255, 42, 133, 0.5);
+    }
+
+    /* Auto-rotate into horizontal landscape when phone is in portrait */
+    @media (orientation: portrait) {
+      body {
+        width: 100vh !important;
+        height: 100vw !important;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -234,6 +259,9 @@
       <line x1="20" y1="45" x2="100" y2="45" stroke="#00f0ff" stroke-width="3" opacity="0.6"/>
     </svg>
   </div>
+
+  <!-- Instagram handle -->
+  <div class="insta-handle">IG // @arnabjyoti_talukdar</div>
 
   <script>
     function updateClock() {
