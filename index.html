@@ -307,27 +307,33 @@
     letter-spacing: 0.5px;
   }
 
-  /* Rear blue body panel: Assam Number Plate */
+  /* Rear blue body panel: Assam Number Plate (white plate, dark text) */
   #license-plate {
-    left: 8%;
-    top: 61.5%;
-    width: 26%;
-    height: 10%;
-    font-size: clamp(9px, 1.45vw, 15px);
-    color: #ffffff;
-    text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
-    letter-spacing: 1px;
+    left: 11.5%;
+    top: 59.5%;
+    width: 19%;
+    height: 8.5%;
+    background: #ffffff;
+    color: #111111;
+    border: 1.5px solid #1a2a6c;
+    border-radius: 3px;
+    font-size: clamp(8px, 1.25vw, 13px);
+    font-weight: bold;
+    text-shadow: none;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+    z-index: 10;
   }
 
-  /* Headlight Beam extending forward */
+  /* Headlight Beam aligned directly with the front glowing lens */
   #headlight-beam {
     position: absolute;
-    left: 91%;
-    top: 66%;
+    left: 88.5%;
+    top: 52%;
     width: 48vw;
-    height: 36%;
-    background: linear-gradient(90deg, rgba(215, 252, 255, 0.65) 0%, rgba(120, 235, 255, 0.25) 45%, transparent 100%);
-    clip-path: polygon(0 38%, 100% 0%, 100% 100%, 0 62%);
+    height: 33%;
+    background: linear-gradient(90deg, rgba(215, 252, 255, 0.72) 0%, rgba(120, 235, 255, 0.25) 45%, transparent 100%);
+    clip-path: polygon(0 44%, 100% 0%, 100% 100%, 0 56%);
     filter: blur(2px);
     pointer-events: none;
     z-index: 5;
