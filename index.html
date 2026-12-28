@@ -6,15 +6,14 @@
   <title>CyberHorizon</title>
   <style>
     :root {
-      --bg-top: #070312;
-      --bg-mid: #1a0730;
-      --bg-horizon: #2d0b4e;
-      --cyan: #00ffff;
-      --pink: #ff007f;
-      --red: #ff1e42;
+      --bg-top: #070214;
+      --bg-mid: #1c0535;
+      --bg-horizon: #30074a;
+      --cyan: #00f7ff;
+      --pink: #ff2e88;
       --gold: #ffd166;
-      --text: #e8f8ff;
-      --muted: #8ab4c4;
+      --red-tail: #ff0f43;
+      --text: #eefcff;
     }
 
     * {
@@ -27,66 +26,50 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-horizon) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-horizon) 100%);
       color: var(--text);
       font-family: "Courier New", Courier, monospace;
       user-select: none;
-    }
-
-    /* Subtle CRT scanlines without dimming brightness */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-      pointer-events: none;
-      z-index: 20;
     }
 
     /* ===== SUN ===== */
     .sun {
       position: fixed;
       left: 50%;
-      bottom: 34vh;
+      bottom: 29vh;
       transform: translateX(-50%);
-      width: min(32vw, 240px);
-      height: min(32vw, 240px);
+      width: min(29vw, 250px);
+      height: min(29vw, 250px);
       border-radius: 50%;
-      background: linear-gradient(180deg, #ffdd57 0%, #ff7b00 48%, #ff007f 100%);
-      box-shadow: 0 0 65px rgba(255, 60, 120, 0.65);
+      background: linear-gradient(180deg, #ffdd2e 0%, #ff7b1c 50%, #ff1e7a 100%);
+      box-shadow: 0 0 70px rgba(255, 60, 120, 0.55);
       z-index: 1;
     }
 
     /* ===== MOVING GRID & ROAD ===== */
     @keyframes roadScroll {
       0% { background-position: 0 0; }
-      100% { background-position: 0 60px; }
+      100% { background-position: 0 56px; }
     }
 
     @keyframes gridMove {
       0% { background-position: 0 0; }
-      100% { background-position: 0 40px; }
+      100% { background-position: 0 36px; }
     }
 
     .grid-floor {
       position: fixed;
       bottom: 0;
-      left: -25%;
-      width: 150%;
-      height: 40vh;
+      left: -30%;
+      width: 160%;
+      height: 30vh;
       background-image:
-        linear-gradient(rgba(255, 0, 128, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 55px 40px;
-      transform: perspective(220px) rotateX(62deg);
+        linear-gradient(rgba(255, 0, 110, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 110, 0.14) 1px, transparent 1px);
+      background-size: 56px 36px;
+      transform: perspective(200px) rotateX(60deg);
       transform-origin: bottom center;
-      animation: gridMove 0.7s linear infinite;
+      animation: gridMove 0.75s linear infinite;
       pointer-events: none;
       z-index: 2;
     }
@@ -96,7 +79,7 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 40vh;
+      height: 22vh;
       overflow: hidden;
       perspective: 220px;
       pointer-events: none;
@@ -105,17 +88,15 @@
 
     .road-surface {
       position: absolute;
-      bottom: -20%;
+      bottom: -25%;
       left: 50%;
-      width: 58%;
-      min-width: 340px;
-      height: 145%;
+      width: 56%;
+      min-width: 320px;
+      height: 155%;
       transform: translateX(-50%) rotateX(62deg);
       transform-origin: bottom center;
-      background: linear-gradient(to bottom, #0b0714 0%, #06040a 100%);
-      border-left: 3px solid rgba(0, 255, 255, 0.45);
-      border-right: 3px solid rgba(0, 255, 255, 0.45);
-      box-shadow: 0 0 45px rgba(255, 0, 128, 0.25);
+      background: linear-gradient(180deg, #0b0614 0%, #0e0a16 100%);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
     }
 
     .road-dash {
@@ -128,61 +109,60 @@
       background: repeating-linear-gradient(
         to bottom,
         var(--cyan) 0px,
-        var(--cyan) 28px,
-        transparent 28px,
-        transparent 60px
+        var(--cyan) 26px,
+        transparent 26px,
+        transparent 56px
       );
-      box-shadow: 0 0 14px rgba(0, 255, 255, 0.85);
+      box-shadow: 0 0 12px rgba(0, 247, 255, 0.85);
       animation: roadScroll 0.45s linear infinite;
     }
 
     /* ===== TOP-LEFT NOTIFICATIONS ===== */
     .notifications {
       position: fixed;
-      top: 18px;
-      left: 20px;
-      width: min(34vw, 310px);
+      top: 16px;
+      left: 18px;
+      width: min(30vw, 310px);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       z-index: 10;
     }
 
     .notif-card {
-      background: rgba(10, 32, 48, 0.82);
+      background: rgba(12, 42, 62, 0.84);
       border-left: 3px solid var(--cyan);
       padding: 8px 12px;
-      border-radius: 4px;
+      border-radius: 2px;
       font-size: 13px;
       line-height: 1.35;
       color: var(--text);
-      box-shadow: 0 0 14px rgba(0, 255, 255, 0.12);
       word-break: break-word;
     }
 
     /* ===== TOP-RIGHT DATE & TOP MOVIES ===== */
     .top-right {
       position: fixed;
-      top: 18px;
+      top: 16px;
       right: 22px;
       text-align: right;
       z-index: 10;
-      max-width: min(34vw, 280px);
+      max-width: min(30vw, 260px);
     }
 
     .date-line {
       font-size: 15px;
-      letter-spacing: 1.5px;
-      color: #b7e4f2;
-      margin-bottom: 14px;
+      letter-spacing: 2px;
+      color: #c8f3ff;
+      margin-bottom: 12px;
     }
 
     .movies-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       color: var(--gold);
-      border-bottom: 1px solid rgba(255, 209, 102, 0.4);
+      border-bottom: 1px solid rgba(255, 209, 102, 0.45);
       padding-bottom: 4px;
       margin-bottom: 10px;
     }
@@ -204,137 +184,84 @@
       margin-top: 2px;
     }
 
-    /* ===== CAR HUD (CENTER) ===== */
-   .car-wrapper {
-  position: fixed;
-  left: 50%;
-  bottom: 5.5vh;
-  transform: translateX(-50%);
-  width: min(38vw, 310px);
-  height: min(26vh, 150px);
-  z-index: 8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-}
+    /* ===== CAR (MATCHING ORIGINAL SVG PROPORTIONS) ===== */
+    .car-wrapper {
+      position: fixed;
+      left: 50%;
+      bottom: 6.5vh;
+      transform: translateX(-50%);
+      width: min(40vw, 390px);
+      aspect-ratio: 390 / 185;
+      z-index: 8;
+    }
 
-    /* Car Roof / Windshield */
-    .car-roof {
-      width: 78%;
-      height: 54%;
-      background: linear-gradient(180deg, #060a14 0%, #091220 100%);
-      border: 3px solid var(--cyan);
-      border-bottom: none;
-      border-radius: 34px 34px 6px 6px;
-      box-shadow: 0 0 18px rgba(0, 255, 255, 0.55), inset 0 0 18px rgba(0, 255, 255, 0.16);
-      position: relative;
+    .car-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 8px rgba(0, 247, 255, 0.5));
+    }
+
+    /* Overlay clock & voltage inside the trapezoid windshield */
+    .windshield-hud {
+      position: absolute;
+      top: 10%;
+      left: 16%;
+      width: 68%;
+      height: 44%;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
 
     .clock {
       display: flex;
-      align-items: baseline;
-      gap: 4px;
-      color: #dffeff;
-      text-shadow: 0 0 14px rgba(0, 255, 255, 0.75);
+      align-items: flex-start;
+      color: #e6ffff;
+      text-shadow: 0 0 12px rgba(0, 247, 255, 0.7);
       font-weight: bold;
     }
 
     .clock-hm {
-      font-size: clamp(32px, 5.2vw, 52px);
+      font-size: clamp(26px, 3.8vw, 44px);
       letter-spacing: 2px;
+      line-height: 1;
     }
 
     .clock-sec {
-      font-size: clamp(13px, 1.8vw, 18px);
+      font-size: clamp(11px, 1.4vw, 15px);
       color: var(--cyan);
-      opacity: 0.9;
-      align-self: flex-start;
-      margin-top: 6px;
+      margin-left: 4px;
+      margin-top: -2px;
     }
 
     .voltage {
       position: absolute;
-      right: 14px;
-      bottom: 6px;
-      font-size: 12px;
+      right: 4%;
+      bottom: -8%;
+      font-size: clamp(9px, 1.1vw, 12px);
       color: var(--cyan);
       letter-spacing: 1px;
-    }
-
-    /* Car Rear Body */
-    .car-body {
-      width: 100%;
-      height: 36%;
-      background: #06060c;
-      border: 3px solid var(--cyan);
-      border-radius: 16px 16px 12px 12px;
-      box-shadow: 0 0 22px rgba(0, 255, 255, 0.45);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-    }
-
-    .tail-light {
-      width: 24%;
-      height: 16px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #ff003c 0%, #ff4d6d 100%);
-      box-shadow: 0 0 16px rgba(255, 0, 60, 0.9);
-    }
-
-    .plate {
-      background: #eef9ff;
-      color: #091018;
-      font-weight: bold;
-      font-size: clamp(12px, 1.6vw, 16px);
-      letter-spacing: 2px;
-      padding: 4px 12px;
-      border-radius: 4px;
-      box-shadow: 0 0 14px rgba(0, 255, 255, 0.75);
-    }
-
-    /* Tires */
-    .tires {
-      width: 92%;
-      height: 22px;
-      display: flex;
-      justify-content: space-between;
-      margin-top: -2px;
-    }
-
-    .tire {
-      width: 20%;
-      height: 100%;
-      background: #050508;
-      border: 2px solid var(--cyan);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 4px 12px rgba(0, 255, 255, 0.35);
     }
 
     /* ===== FAST-CHARGING RED EXHAUST ===== */
     .exhaust-pipe {
       position: absolute;
-      bottom: -8px;
-      width: 22px;
-      height: 22px;
+      bottom: 2%;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ff4d4d 0%, #ff0033 48%, transparent 76%);
-      box-shadow: 0 0 22px 10px rgba(255, 20, 55, 0.85);
+      background: radial-gradient(circle, #ff5555 0%, #ff0033 48%, transparent 76%);
+      box-shadow: 0 0 22px 10px rgba(255, 20, 55, 0.9);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
       z-index: 9;
     }
 
-    .exhaust-left { left: 24%; }
-    .exhaust-right { right: 24%; }
+    .exhaust-left { left: 11%; }
+    .exhaust-right { right: 11%; }
 
     body.fast-charging .exhaust-pipe {
       opacity: 1;
@@ -342,15 +269,15 @@
     }
 
     @keyframes exhaustPulse {
-      0% { transform: scale(0.85); opacity: 0.72; }
-      100% { transform: scale(1.22); opacity: 1; }
+      0% { transform: scale(0.82); opacity: 0.72; }
+      100% { transform: scale(1.26); opacity: 1; }
     }
 
     /* ===== WATERMARK ===== */
     .watermark {
       position: fixed;
       left: 16px;
-      bottom: 12px;
+      bottom: 10px;
       font-size: 12px;
       letter-spacing: 1px;
       color: rgba(255, 110, 180, 0.55);
@@ -392,27 +319,42 @@
     </div>
   </div>
 
-  <!-- Center Car -->
+  <!-- Center Car (Exact Sloped Rear Silhouette) -->
   <div class="car-wrapper">
-    <div class="car-roof">
+    <svg class="car-svg" viewBox="0 0 390 185" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer body silhouette -->
+      <path d="M55,95 L88,22 Q96,10 112,10 L278,10 Q294,10 302,22 L335,95 L370,104 Q380,108 380,122 L380,152 Q380,164 366,164 L24,164 Q10,164 10,152 L10,122 Q10,108 20,104 Z"
+            fill="#060812" stroke="#00f7ff" stroke-width="4" stroke-linejoin="round" />
+
+      <!-- Inner sloped trapezoid windshield -->
+      <path d="M98,24 L292,24 L318,92 L72,92 Z"
+            fill="#07111e" stroke="#00f7ff" stroke-width="3" stroke-linejoin="round" />
+
+      <!-- Left & Right Red Tail Lights -->
+      <rect x="20" y="106" width="88" height="16" rx="4" fill="#ff0f43" />
+      <rect x="282" y="106" width="88" height="16" rx="4" fill="#ff0f43" />
+
+      <!-- White License Plate -->
+      <rect x="122" y="124" width="146" height="30" rx="5" fill="#f0fbff" stroke="#00f7ff" stroke-width="2" />
+      <text x="195" y="145" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="16" letter-spacing="2" fill="#091018">AS01HA0074</text>
+
+      <!-- Left & Right Rear Tires -->
+      <rect x="30" y="158" width="66" height="22" rx="6" fill="#05070e" stroke="#00f7ff" stroke-width="3" />
+      <rect x="294" y="158" width="66" height="22" rx="6" fill="#05070e" stroke="#00f7ff" stroke-width="3" />
+    </svg>
+
+    <!-- Clock & Voltage HUD inside windshield -->
+    <div class="windshield-hud">
       <div class="clock">
         <span class="clock-hm" id="clock-hm">00:00</span>
         <span class="clock-sec" id="clock-sec">00</span>
       </div>
       <div class="voltage" id="voltage">3.97V</div>
     </div>
-    <div class="car-body">
-      <div class="tail-light"></div>
-      <div class="plate">AS01HA0074</div>
-      <div class="tail-light"></div>
-      <!-- Twin Exhaust Glow (active during fast charging) -->
-      <div class="exhaust-pipe exhaust-left"></div>
-      <div class="exhaust-pipe exhaust-right"></div>
-    </div>
-    <div class="tires">
-      <div class="tire"></div>
-      <div class="tire"></div>
-    </div>
+
+    <!-- Twin Exhaust Glow (lights up during fast charging) -->
+    <div class="exhaust-pipe exhaust-left"></div>
+    <div class="exhaust-pipe exhaust-right"></div>
   </div>
 
   <!-- Bottom-Left Watermark -->
@@ -455,7 +397,7 @@
     }
 
     loadTopMovies();
-    setInterval(loadTopMovies, 60 * 60 * 1000); // refresh every hour
+    setInterval(loadTopMovies, 60 * 60 * 1000);
 
     // ===== HOOKS FOR ANDROID (CyberDreamService.kt) =====
     window.setVoltage = function (v) {
