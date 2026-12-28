@@ -12,7 +12,7 @@
     color: #00ffff;
     font-family: 'Courier New', monospace;
     overflow: hidden;
-    filter: brightness(0.75);
+    filter: brightness(0.8);
   }
 
   /* Dynamic weather stage */
@@ -85,7 +85,7 @@
   .grid {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    height: 36vh;
+    height: 38vh;
     background:
       linear-gradient(rgba(255, 0, 128, 0.25) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0, 255, 255, 0.18) 1px, transparent 1px);
@@ -94,6 +94,35 @@
     transform-origin: bottom;
     opacity: 0.55;
     z-index: 1;
+  }
+
+  /* Perspective Road (visible mainly in landscape) */
+  #road {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 26vw solid transparent;
+    border-right: 26vw solid transparent;
+    border-bottom: 42vh solid rgba(10, 10, 24, 0.85);
+    z-index: 2;
+    display: none;
+  }
+  #road::after {
+    content: '';
+    position: absolute;
+    top: 8vh;
+    left: -2px;
+    width: 4px;
+    height: 34vh;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(0, 255, 255, 0.55) 0px,
+      rgba(0, 255, 255, 0.55) 18px,
+      transparent 18px,
+      transparent 38px
+    );
   }
 
   /* Sun */
@@ -113,10 +142,10 @@
   #stage[data-weather="clearing"] #sun { bottom: 28vh; opacity: 0.85; }
   #stage[data-weather="sunny"] #sun { bottom: 34vh; opacity: 1; box-shadow: 0 0 80px rgba(255, 200, 60, 0.75); }
 
-  /* HUD Layout */
+  /* HUD Layout - PORTRAIT (Default) */
   .hud-top {
     position: absolute;
-    top: 20px; left: 26px; right: 26px;
+    top: 20px; left: 22px; right: 22px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -129,35 +158,36 @@
     letter-spacing: 3px;
     margin-bottom: 4px;
   }
-  #clock {
-    font-size: clamp(46px, 9vw, 84px);
+  #clock-top {
+    font-size: clamp(42px, 11vw, 72px);
     font-weight: bold;
     color: #e8ffff;
     text-shadow: 0 0 18px rgba(0, 255, 255, 0.7);
     line-height: 1;
   }
-  #clock .sec {
+  #clock-top .sec {
     font-size: 0.35em;
     color: #00ffff;
     vertical-align: top;
     margin-left: 6px;
   }
 
-  /* Notifications below clock */
+  /* Notifications */
   #notif-list {
-    margin-top: 10px;
+    margin-top: 12px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    max-width: 360px;
+    gap: 5px;
+    max-width: 320px;
   }
   .notif-item {
     font-size: 12px;
     color: #ffffff;
-    background: rgba(0, 255, 255, 0.1);
+    background: rgba(0, 255, 255, 0.12);
     border-left: 2px solid #00ffff;
-    padding: 3px 8px;
-    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    letter-spacing: 0.4px;
+    word-break: break-word;
   }
 
   .hud-right {
@@ -168,56 +198,110 @@
     color: #88f7ff;
     letter-spacing: 2px;
   }
-  #weather-label {
-    font-size: 11px;
+
+  /* Top Movies Panel */
+  #movies-panel {
+    margin-top: 12px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .movies-title {
+    font-size: 12px;
     color: #ffdd00;
     letter-spacing: 2px;
-    margin-top: 4px;
-    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 221, 0, 0.4);
+    padding-bottom: 3px;
+    display: inline-block;
+    align-self: flex-end;
+  }
+  .movie-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .movie-platform {
+    font-size: 10px;
+    color: #ff4d88;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+  }
+  .movie-name {
+    font-size: 12px;
+    color: #e8ffff;
+    letter-spacing: 0.5px;
   }
 
-  /* Cyber Car + License Plate + Voltage Badge */
+  /* Cyber Car + Windshield Clock + License Plate + Voltage Badge */
   #car-wrap {
     position: absolute;
     left: 50%;
     bottom: 6vh;
     transform: translateX(-50%);
-    width: 240px;
+    width: 300px;
     z-index: 6;
   }
+  #car-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Time inside the rear windshield (hidden in portrait, shown in landscape) */
+  #car-clock {
+    display: none;
+    position: absolute;
+    top: 29%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    font-weight: bold;
+    color: #e8ffff;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.85);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  #car-clock .sec {
+    font-size: 0.42em;
+    color: #00ffff;
+    vertical-align: top;
+    margin-left: 3px;
+  }
+  /* Voltage badge sitting cleanly as a rear model badge above the right tail light */
   #voltage-badge {
     position: absolute;
-    top: 26px;
-    right: 36px;
-    font-size: 10px;
+    top: 48%;
+    right: 17%;
+    font-size: 11px;
     font-weight: bold;
     color: #00ffcc;
     letter-spacing: 1px;
     text-shadow: 0 0 6px #00ffcc;
   }
+  /* Assam License Plate */
   #license-plate {
     position: absolute;
-    bottom: 30px;
+    bottom: 22%;
     left: 50%;
     transform: translateX(-50%);
     background: #ffffff;
     color: #111111;
     border: 2px solid #1a2a6c;
     border-radius: 3px;
-    padding: 1px 7px;
-    font-size: 11px;
+    padding: 2px 10px;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     white-space: nowrap;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   }
 
-  /* Bottom Bar: Optional IG handle + Movie Ticker */
+  /* Bottom Bar: Optional IG handle */
   .hud-bottom {
     position: absolute;
     bottom: 10px; left: 22px; right: 22px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     font-size: 11px;
     letter-spacing: 1.5px;
@@ -227,9 +311,57 @@
     color: #ff4d88;
     opacity: 0.9;
   }
-  #movie-ticker {
-    color: #00ffcc;
-    text-align: right;
+
+  /* =========================================================
+     LANDSCAPE MODE (Matches your drawing)
+     Left: Notifications
+     Center (slightly right): Road + Big Car w/ Time in glass
+     Right: Date on top, Top Movies below
+     ========================================================= */
+  @media (orientation: landscape) {
+    #clock-top, .sub-tag {
+      display: none; /* Time is shown inside the car's rear windshield only */
+    }
+    #road {
+      display: block;
+      left: 48%;
+    }
+    #sun {
+      left: 48%;
+      bottom: 30vh;
+      width: 150px;
+      height: 150px;
+    }
+    .hud-top {
+      top: 16px; left: 20px; right: 20px;
+    }
+    #notif-list {
+      margin-top: 0;
+      max-width: 26vw;
+    }
+    .hud-right {
+      max-width: 24vw;
+    }
+    #car-wrap {
+      left: 48%;
+      bottom: 5vh;
+      width: min(380px, 46vw);
+    }
+    #car-clock {
+      display: block;
+      font-size: clamp(22px, 4.4vw, 38px);
+      top: 26%;
+    }
+    #voltage-badge {
+      top: 48%;
+      right: 17%;
+      font-size: clamp(10px, 1.4vw, 13px);
+    }
+    #license-plate {
+      bottom: 21%;
+      font-size: clamp(11px, 1.6vw, 15px);
+      padding: 2px 12px;
+    }
   }
 </style>
 </head>
@@ -241,49 +373,76 @@
   <div id="rain"></div>
   <div id="sun"></div>
   <div class="grid"></div>
+  <div id="road"></div>
 
   <div class="hud-top">
+    <!-- Left side: Top clock (portrait only) + Notifications -->
     <div>
       <div class="sub-tag">NIGHT_CITY // CRUISING</div>
-      <div id="clock">00:00<span class="sec">00</span></div>
+      <div id="clock-top">00:00<span class="sec">00</span></div>
       <div id="notif-list"></div>
     </div>
+
+    <!-- Right side: Date + Top Movies -->
     <div class="hud-right">
       <div id="date-str">--- // ---- -- --</div>
-      <div id="weather-label">CLEARING</div>
+      <div id="movies-panel">
+        <div class="movies-title">TOP MOVIES</div>
+        <div class="movie-entry">
+          <span class="movie-platform">NETFLIX</span>
+          <span class="movie-name" id="movie-netflix">Loading...</span>
+        </div>
+        <div class="movie-entry">
+          <span class="movie-platform">PRIME VIDEO</span>
+          <span class="movie-name" id="movie-prime">Loading...</span>
+        </div>
+        <div class="movie-entry">
+          <span class="movie-platform">JIOHOTSTAR</span>
+          <span class="movie-name" id="movie-jiohotstar">Loading...</span>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- Center: Big Cyber Car -->
   <div id="car-wrap">
+    <div id="car-clock">00:00<span class="sec">00</span></div>
     <div id="voltage-badge">4.20V</div>
     <div id="license-plate">AS01HA0080</div>
-    <svg viewBox="0 0 240 100" width="240" height="100">
-      <path d="M35 60 L58 28 Q64 22 76 22 L164 22 Q176 22 182 28 L205 60 L212 82 Q212 88 202 88 L38 88 Q28 88 28 82 Z"
-            fill="#0a0d16" stroke="#00ffff" stroke-width="2"/>
-      <path d="M62 32 L178 32 L192 54 L48 54 Z" fill="#121a2d" stroke="#00ffff" stroke-width="1"/>
+    <svg viewBox="0 0 280 130" width="280" height="130">
+      <!-- Car body -->
+      <path d="M36 74 L60 28 Q68 18 86 18 L194 18 Q212 18 220 28 L244 74 L252 104 Q252 114 238 114 L42 114 Q28 114 28 104 Z"
+            fill="#0a0d16" stroke="#00ffff" stroke-width="2.5"/>
+      <!-- Bigger rear windshield glass (fits the time nicely in landscape) -->
+      <path d="M64 26 L216 26 L232 64 L48 64 Z"
+            fill="#0d1829" stroke="#00ffff" stroke-width="1.5"/>
       <!-- Tail lights -->
-      <rect x="34" y="58" width="44" height="8" rx="2" fill="#ff0055"/>
-      <rect x="162" y="58" width="44" height="8" rx="2" fill="#ff0055"/>
+      <rect x="34" y="76" width="54" height="9" rx="2" fill="#ff0055"/>
+      <rect x="192" y="76" width="54" height="9" rx="2" fill="#ff0055"/>
+      <!-- Rear bumper line -->
+      <line x1="34" y1="98" x2="246" y2="98" stroke="#00ffff" stroke-width="1" opacity="0.4"/>
       <!-- Tires -->
-      <rect x="34" y="84" width="32" height="10" rx="2" fill="#111" stroke="#00ffff" stroke-width="1"/>
-      <rect x="174" y="84" width="32" height="10" rx="2" fill="#111" stroke="#00ffff" stroke-width="1"/>
+      <rect x="38" y="110" width="38" height="14" rx="3" fill="#111" stroke="#00ffff" stroke-width="1.5"/>
+      <rect x="204" y="110" width="38" height="14" rx="3" fill="#111" stroke="#00ffff" stroke-width="1.5"/>
     </svg>
   </div>
 
   <div class="hud-bottom">
     <div id="insta-handle"></div>
-    <div id="movie-ticker"></div>
   </div>
 </div>
 
 <script>
-  // Live clock
+  // Live clock (updates both portrait top clock and landscape rear-windshield clock)
   function tick() {
     const now = new Date();
     const h = String(now.getHours()).padStart(2, '0');
     const m = String(now.getMinutes()).padStart(2, '0');
     const s = String(now.getSeconds()).padStart(2, '0');
-    document.getElementById('clock').innerHTML = `${h}:${m}<span class="sec">${s}</span>`;
+    const html = `${h}:${m}<span class="sec">${s}</span>`;
+    document.getElementById('clock-top').innerHTML = html;
+    document.getElementById('car-clock').innerHTML = html;
+
     const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
     const dStr = `${days[now.getDay()]} // ${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
     document.getElementById('date-str').textContent = dStr;
@@ -299,23 +458,13 @@
     if (data.plate) document.getElementById('license-plate').textContent = data.plate;
     if (data.voltage) document.getElementById('voltage-badge').textContent = data.voltage;
 
-    // 2. Dynamic battery-linked weather
+    // 2. Dynamic battery-linked weather (silent background shift, no text clutter)
     const pct = Number(data.battery ?? 80);
     const stage = document.getElementById('stage');
-    const wLabel = document.getElementById('weather-label');
-    if (pct <= 25) {
-      stage.dataset.weather = 'rainy';
-      wLabel.textContent = 'RAINY // ' + pct + '%';
-    } else if (pct <= 55) {
-      stage.dataset.weather = 'cloudy';
-      wLabel.textContent = 'CLOUDY // ' + pct + '%';
-    } else if (pct <= 85) {
-      stage.dataset.weather = 'clearing';
-      wLabel.textContent = 'CLEARING // ' + pct + '%';
-    } else {
-      stage.dataset.weather = 'sunny';
-      wLabel.textContent = 'SUNNY // ' + pct + '%';
-    }
+    if (pct <= 25) stage.dataset.weather = 'rainy';
+    else if (pct <= 55) stage.dataset.weather = 'cloudy';
+    else if (pct <= 85) stage.dataset.weather = 'clearing';
+    else stage.dataset.weather = 'sunny';
 
     // 3. Optional Instagram handle
     const igEl = document.getElementById('insta-handle');
@@ -325,7 +474,7 @@
       igEl.textContent = '';
     }
 
-    // 4. WhatsApp & Instagram notifications below clock
+    // 4. WhatsApp & Instagram notifications
     const listEl = document.getElementById('notif-list');
     let notifs = [];
     try {
@@ -337,23 +486,14 @@
     ).join('');
   };
 
-  // 5. Optional Top #1 Movie Ticker (reads top1.json in the same repo)
-  let tickerItems = [];
-  let tickerIdx = 0;
+  // 5. Top Movies list from top1.json
   fetch('top1.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(j => {
       if (!j) return;
-      if (j.netflix) tickerItems.push(`NETFLIX #1 // ${j.netflix}`);
-      if (j.prime) tickerItems.push(`PRIME #1 // ${j.prime}`);
-      if (j.jiohotstar) tickerItems.push(`JIOHOTSTAR #1 // ${j.jiohotstar}`);
-      if (tickerItems.length) {
-        document.getElementById('movie-ticker').textContent = tickerItems[0];
-        setInterval(() => {
-          tickerIdx = (tickerIdx + 1) % tickerItems.length;
-          document.getElementById('movie-ticker').textContent = tickerItems[tickerIdx];
-        }, 6000);
-      }
+      if (j.netflix) document.getElementById('movie-netflix').textContent = j.netflix;
+      if (j.prime) document.getElementById('movie-prime').textContent = j.prime;
+      if (j.jiohotstar) document.getElementById('movie-jiohotstar').textContent = j.jiohotstar;
     })
     .catch(() => {});
 </script>
