@@ -1,0 +1,64 @@
+name: Update Top Movies
+on:
+  schedule:
+    - cron: '0 3 * * *' # Runs daily at 8:30 AM IST
+  workflow_dispatch:     # Lets you click "Run workflow" manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Top 1 Movies and update top1.json
+        run: |
+          python3 - << 'EOF'
+          import json, re, urllib.request
+
+          def get_html(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.read().decode("utf-8", errors="ignore")
+
+          def first_flixpatrol(url, fallback):
+              try:
+                  html = get_html(url)
+                  m = re.search(r'TOP 10 Movies.*?<a[^>]+>([^<]+)</a>', html, re.S | re.I)
+                  return m.group(1).strip() if m else fallback
+              except Exception:
+                  return fallback
+
+          def first_jiohotstar(fallback):
+              try:
+                  html = get_html("https://subspace.money/watch/jiohotstar/movies-to-watch")
+                  m = re.search(r'#1\.\s*([^<\n\.]+)', html)
+                  return m.group(1).strip() if m else fallback
+              except Exception:
+                  return fallback
+
+          try:
+              with open("top1.json", "r", encoding="utf-8") as f:
+                  current = json.load(f)
+          except Exception:
+              current = {}
+
+          data = {
+              "netflix": first_flixpatrol("https://flixpatrol.com/top10/netflix/india/", current.get("netflix", "Aakasamlo Oka Tara")),
+              "prime": first_flixpatrol("https://flixpatrol.com/top10/amazon-prime/india/", current.get("prime", "Nayyi Navelli")),
+              "jiohotstar": first_jiohotstar(current.get("jiohotstar", "Ramayana: Rise of a Legend"))
+          }
+
+          with open("top1.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          print("Updated:", data)
+          EOF
+
+      - name: Commit updated top1.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add top1.json
+          git diff --staged --quiet || (git commit -m "Auto-update top1.json" && git push)
