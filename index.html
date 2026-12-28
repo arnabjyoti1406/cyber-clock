@@ -80,7 +80,7 @@
     to { background-position: -30px 60px; }
   }
 
-  /* Horizon Grid (Animated) */
+  /* Horizon Grid */
   .grid {
     position: absolute;
     bottom: 0; left: 0; right: 0;
@@ -92,15 +92,10 @@
     transform: perspective(260px) rotateX(62deg);
     transform-origin: bottom;
     opacity: 0.55;
-    animation: gridMove 0.7s linear infinite;
     z-index: 1;
   }
-  @keyframes gridMove {
-    from { background-position: 0 0; }
-    to { background-position: 0 28px; }
-  }
 
-  /* Perspective Road (visible mainly in landscape, Animated) */
+  /* Perspective Road (visible mainly in landscape) */
   #road {
     position: absolute;
     bottom: 0;
@@ -127,11 +122,6 @@
       transparent 18px,
       transparent 38px
     );
-    animation: roadMove 0.45s linear infinite;
-  }
-  @keyframes roadMove {
-    from { background-position: 0 0; }
-    to { background-position: 0 38px; }
   }
 
   /* Sun */
@@ -255,22 +245,20 @@
     width: 100%;
     height: auto;
     display: block;
-    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.35));
   }
   /* Time inside the rear windshield (hidden in portrait, shown in landscape) */
   #car-clock {
     display: none;
     position: absolute;
-    top: 23%;
+    top: 29%;
     left: 50%;
     transform: translateX(-50%);
     font-size: 32px;
     font-weight: bold;
     color: #e8ffff;
     text-shadow: 0 0 12px rgba(0, 255, 255, 0.85);
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     white-space: nowrap;
-    z-index: 10;
   }
   #car-clock .sec {
     font-size: 0.42em;
@@ -278,61 +266,33 @@
     vertical-align: top;
     margin-left: 3px;
   }
-  /* Voltage badge sitting cleanly as the car model badge above the right tail light */
+  /* Voltage badge sitting cleanly as a rear model badge above the right tail light */
   #voltage-badge {
     position: absolute;
-    top: 49%;
-    right: 13%;
+    top: 48%;
+    right: 17%;
     font-size: 11px;
     font-weight: bold;
     color: #00ffcc;
     letter-spacing: 1px;
     text-shadow: 0 0 6px #00ffcc;
-    z-index: 10;
   }
   /* Assam License Plate */
   #license-plate {
     position: absolute;
-    bottom: 24%;
+    bottom: 22%;
     left: 50%;
     transform: translateX(-50%);
     background: #ffffff;
     color: #111111;
     border: 2px solid #1a2a6c;
-    border-radius: 4px;
-    padding: 2px 12px;
+    border-radius: 3px;
+    padding: 2px 10px;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1.5px;
     white-space: nowrap;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-    z-index: 10;
-  }
-
-  /* Red twin exhaust glow (aligned inside the rectangular exhaust tips) */
-  .exhaust-pipe {
-    position: absolute;
-    bottom: 6%;
-    width: 34px;
-    height: 12px;
-    border-radius: 3px;
-    background: radial-gradient(circle, #ff4d4d 0%, #ff0033 55%, transparent 80%);
-    box-shadow: 0 0 16px 6px rgba(255, 20, 55, 0.85);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-    z-index: 7;
-  }
-  .exhaust-left { left: 15%; }
-  .exhaust-right { right: 15%; }
-
-  body.fast-charging .exhaust-pipe {
-    opacity: 1;
-    animation: exhaustPulse 0.16s infinite alternate ease-in-out;
-  }
-  @keyframes exhaustPulse {
-    0% { transform: scale(0.9); opacity: 0.72; }
-    100% { transform: scale(1.12); opacity: 1; }
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   }
 
   /* Bottom Bar: Optional IG handle */
@@ -352,7 +312,7 @@
   }
 
   /* =========================================================
-     LANDSCAPE MODE
+     LANDSCAPE MODE (Matches your drawing)
      Left: Notifications
      Center (slightly right): Road + Big Car w/ Time in glass
      Right: Date on top, Top Movies below
@@ -389,15 +349,15 @@
     #car-clock {
       display: block;
       font-size: clamp(22px, 4.4vw, 38px);
-      top: 21%;
+      top: 26%;
     }
     #voltage-badge {
-      top: 49%;
-      right: 13%;
+      top: 48%;
+      right: 17%;
       font-size: clamp(10px, 1.4vw, 13px);
     }
     #license-plate {
-      bottom: 23%;
+      bottom: 21%;
       font-size: clamp(11px, 1.6vw, 15px);
       padding: 2px 12px;
     }
@@ -448,33 +408,21 @@
     <div id="car-clock">00:00<span class="sec">00</span></div>
     <div id="voltage-badge">4.20V</div>
     <div id="license-plate">AS01HA0080</div>
-    <div class="exhaust-pipe exhaust-left"></div>
-    <div class="exhaust-pipe exhaust-right"></div>
-    <svg viewBox="0 0 320 140" width="320" height="140">
-      <!-- Outer Car Body Silhouette -->
-      <path d="M36 74 L64 20 Q72 10 92 10 L228 10 Q248 10 256 20 L284 74 L292 106 Q292 120 274 120 L46 120 Q28 120 28 106 Z"
-            fill="#060911" stroke="#00ffff" stroke-width="2.5" stroke-linejoin="round"/>
-
-      <!-- Rear Windshield Glass -->
-      <path d="M72 18 L248 18 L266 56 L54 56 Z"
-            fill="#0a1220" stroke="#00ffff" stroke-width="2" stroke-linejoin="round"/>
-
-      <!-- Trunk Lid / Upper Deck Line -->
-      <line x1="36" y1="74" x2="284" y2="74" stroke="#00ffff" stroke-width="1.5" opacity="0.6"/>
-
-      <!-- Wide Sleek Tail Lights -->
-      <rect x="33" y="75" width="76" height="10" rx="2" fill="#ff0055"/>
-      <rect x="211" y="75" width="76" height="10" rx="2" fill="#ff0055"/>
-
-      <!-- Lower Bumper Horizontal Trim -->
-      <line x1="30" y1="104" x2="290" y2="104" stroke="#00ffff" stroke-width="2"/>
-
-      <!-- Center Diffuser Fin -->
-      <line x1="160" y1="120" x2="160" y2="132" stroke="#00ffff" stroke-width="2.5" stroke-linecap="round"/>
-
-      <!-- Dual Rectangular Exhaust Pipes -->
-      <rect x="46" y="112" width="44" height="14" rx="4" fill="#060911" stroke="#00ffff" stroke-width="2"/>
-      <rect x="230" y="112" width="44" height="14" rx="4" fill="#060911" stroke="#00ffff" stroke-width="2"/>
+    <svg viewBox="0 0 280 130" width="280" height="130">
+      <!-- Car body -->
+      <path d="M36 74 L60 28 Q68 18 86 18 L194 18 Q212 18 220 28 L244 74 L252 104 Q252 114 238 114 L42 114 Q28 114 28 104 Z"
+            fill="#0a0d16" stroke="#00ffff" stroke-width="2.5"/>
+      <!-- Bigger rear windshield glass (fits the time nicely in landscape) -->
+      <path d="M64 26 L216 26 L232 64 L48 64 Z"
+            fill="#0d1829" stroke="#00ffff" stroke-width="1.5"/>
+      <!-- Tail lights -->
+      <rect x="34" y="76" width="54" height="9" rx="2" fill="#ff0055"/>
+      <rect x="192" y="76" width="54" height="9" rx="2" fill="#ff0055"/>
+      <!-- Rear bumper line -->
+      <line x1="34" y1="98" x2="246" y2="98" stroke="#00ffff" stroke-width="1" opacity="0.4"/>
+      <!-- Tires -->
+      <rect x="38" y="110" width="38" height="14" rx="3" fill="#111" stroke="#00ffff" stroke-width="1.5"/>
+      <rect x="204" y="110" width="38" height="14" rx="3" fill="#111" stroke="#00ffff" stroke-width="1.5"/>
     </svg>
   </div>
 
@@ -501,11 +449,6 @@
   setInterval(tick, 1000);
   tick();
 
-  // Fast-charging exhaust toggle (callable directly from Kotlin)
-  window.setFastCharging = function(isFast) {
-    document.body.classList.toggle('fast-charging', Boolean(isFast));
-  };
-
   // Android Native Bridge
   window.updateFromAndroid = function(data) {
     if (!data) return;
@@ -513,11 +456,6 @@
     // 1. Assam license plate & voltage badge
     if (data.plate) document.getElementById('license-plate').textContent = data.plate;
     if (data.voltage) document.getElementById('voltage-badge').textContent = data.voltage;
-
-    // 1b. Fast charging exhaust (if passed inside updateFromAndroid)
-    if (data.isFastCharging !== undefined) {
-      window.setFastCharging(data.isFastCharging);
-    }
 
     // 2. Dynamic battery-linked weather (silent background shift, no text clutter)
     const pct = Number(data.battery ?? 80);
@@ -560,3 +498,4 @@
 </script>
 </body>
 </html>
+
