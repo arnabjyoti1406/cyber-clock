@@ -13,52 +13,98 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Top 1 Movies and update top1.json
+      - name: Fetch Top 10 Movies and update daily queue
         run: |
           python3 - << 'EOF'
           import json, re, urllib.request
+          from pathlib import Path
+
+          STATE_FILE = Path("movies_state.json")
+          OUT_FILE = Path("top1.json")
 
           def get_html(url):
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
               with urllib.request.urlopen(req, timeout=20) as r:
                   return r.read().decode("utf-8", errors="ignore")
 
-          def first_flixpatrol(url, fallback):
+          def top10_flixpatrol(url):
               try:
                   html = get_html(url)
-                  m = re.search(r'TOP 10 Movies.*?<a[^>]+>([^<]+)</a>', html, re.S | re.I)
-                  return m.group(1).strip() if m else fallback
+                  m = re.search(r'TOP 10 Movies(.*?)</table>', html, re.S | re.I)
+                  section = m.group(1) if m else html
+                  titles = re.findall(r'<a[^>]+class="[^"]*hover:underline[^"]*"[^>]*>([^<]+)</a>', section)
+                  if not titles:
+                      titles = re.findall(r'<a[^>]+>([^<]+)</a>', section)
+                  cleaned = []
+                  for t in titles:
+                      t = t.strip()
+                      if t and t not in cleaned:
+                          cleaned.append(t)
+                      if len(cleaned) == 10:
+                          break
+                  return cleaned
               except Exception:
-                  return fallback
+                  return []
 
-          def first_jiohotstar(fallback):
+          def top10_jiohotstar():
               try:
                   html = get_html("https://subspace.money/watch/jiohotstar/movies-to-watch")
-                  m = re.search(r'#1\.\s*([^<\n\.]+)', html)
-                  return m.group(1).strip() if m else fallback
+                  matches = re.findall(r'#(?:[1-9]|10)\.\s*([^<\n\.]+)', html)
+                  cleaned = []
+                  for t in matches:
+                      t = t.strip()
+                      if t and t not in cleaned:
+                          cleaned.append(t)
+                      if len(cleaned) == 10:
+                          break
+                  return cleaned
               except Exception:
-                  return fallback
+                  return []
 
-          try:
-              with open("top1.json", "r", encoding="utf-8") as f:
-                  current = json.load(f)
-          except Exception:
-              current = {}
+          def load_json(path, default):
+              try:
+                  if path.exists():
+                      return json.loads(path.read_text(encoding="utf-8"))
+              except Exception:
+                  pass
+              return default
 
-          data = {
-              "netflix": first_flixpatrol("https://flixpatrol.com/top10/netflix/india/", current.get("netflix", "Aakasamlo Oka Tara")),
-              "prime": first_flixpatrol("https://flixpatrol.com/top10/amazon-prime/india/", current.get("prime", "Nayyi Navelli")),
-              "jiohotstar": first_jiohotstar(current.get("jiohotstar", "Ramayana: Rise of a Legend"))
+          def pick_next(top10_list, shown_list, fallback):
+              for title in top10_list[:10]:
+                  if title and title not in shown_list:
+                      shown_list.append(title)
+                      return title
+              return fallback or (top10_list[0] if top10_list else "Unavailable")
+
+          state = load_json(STATE_FILE, {"shown": {"netflix": [], "prime": [], "jiohotstar": []}})
+          current = load_json(OUT_FILE, {})
+
+          top10 = {
+              "netflix": top10_flixpatrol("https://flixpatrol.com/top10/netflix/india/"),
+              "prime": top10_flixpatrol("https://flixpatrol.com/top10/amazon-prime/india/"),
+              "jiohotstar": top10_jiohotstar()
           }
 
-          with open("top1.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, indent=2, ensure_ascii=False)
-          print("Updated:", data)
+          data = {}
+          fallbacks = {
+              "netflix": current.get("netflix", "Aakasamlo Oka Tara"),
+              "prime": current.get("prime", "Nayyi Navelli"),
+              "jiohotstar": current.get("jiohotstar", "Ramayana: Rise of a Legend")
+          }
+
+          for platform in ["netflix", "prime", "jiohotstar"]:
+              shown = state.setdefault("shown", {}).setdefault(platform, [])
+              data[platform] = pick_next(top10.get(platform, []), shown, fallbacks[platform])
+
+          OUT_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+          STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+          print("Top 10 fetched:", top10)
+          print("Updated top1.json:", data)
           EOF
 
-      - name: Commit updated top1.json
+      - name: Commit updated JSON files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add top1.json
-          git diff --staged --quiet || (git commit -m "Auto-update top1.json" && git push)
+          git add top1.json movies_state.json
+          git diff --staged --quiet || (git commit -m "Auto-update top1.json & movies_state.json" && git push)
