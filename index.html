@@ -137,10 +137,10 @@
     transition: bottom 1.5s ease, opacity 1.5s ease, box-shadow 1.5s ease;
     z-index: 1;
   }
-  #stage[data-weather="rainy"] #sun { bottom: 18vh; opacity: 0.25; box-shadow: 0 0 15px rgba(80, 120, 255, 0.2); }
-  #stage[data-weather="cloudy"] #sun { bottom: 22vh; opacity: 0.55; }
-  #stage[data-weather="clearing"] #sun { bottom: 28vh; opacity: 0.85; }
-  #stage[data-weather="sunny"] #sun { bottom: 34vh; opacity: 1; box-shadow: 0 0 85px rgba(255, 200, 60, 0.78); }
+  #stage[data-weather="rainy"] #sun { bottom: 14%; opacity: 0.25; box-shadow: 0 0 15px rgba(80, 120, 255, 0.2); }
+  #stage[data-weather="cloudy"] #sun { bottom: 18%; opacity: 0.55; }
+  #stage[data-weather="clearing"] #sun { bottom: 22%; opacity: 0.85; }
+  #stage[data-weather="sunny"] #sun { bottom: 26%; opacity: 1; box-shadow: 0 0 85px rgba(255, 200, 60, 0.78); }
 
   /* HUD Layout - Left (Clock in portrait + Notifications) */
   .hud-top {
@@ -635,7 +635,7 @@
   };
 
   // Default to horizontal mode on first load
-  window.setForcedLandscape(90);
+  window.setForcedLandscape(-90);
   // Live clock (updates both portrait top clock and camper van windows)
   function tick() {
     const now = new Date();
