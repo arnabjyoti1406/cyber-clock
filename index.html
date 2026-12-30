@@ -430,38 +430,51 @@
     opacity: 0.9;
   }
 
-  /* ===== LANDSCAPE MODE ===== */
-  @media (orientation: landscape) {
-    #clock-top, .sub-tag {
-      display: none;
-    }
-    #sun {
-      left: 46%;
-      bottom: 29vh;
-      width: min(30vh, 210px);
-      height: min(30vh, 210px);
-    }
-    .hud-top {
-      top: 16px; left: 20px;
-    }
-    #notif-list {
-      margin-top: 0;
-      max-width: 24vw;
-    }
-    #car-wrap {
-      left: 46%;
-      bottom: 5.5vh;
-      width: min(440px, 48vw);
-    }
-    #billboard-wrap {
-      right: 18px;
-      bottom: 10.5vh;
-      width: min(320px, 29vw);
-    }
-    #billboard-pole {
-      height: 26vh;
-    }
+  /* ===== FORCED LANDSCAPE LAYOUT (matches rotated #stage) ===== */
+  #clock-top, .sub-tag {
+    display: none;
   }
+
+  #sun {
+    left: 46%;
+    bottom: 29%;
+    width: 22%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  .hud-top {
+    top: 3%;
+    left: 2.5%;
+  }
+
+  #notif-list {
+    margin-top: 0;
+    max-width: 26%;
+  }
+
+  #car-wrap {
+    left: 44%;
+    bottom: 5.5%;
+    width: 44%;
+  }
+
+  #billboard-wrap {
+    right: 2.5%;
+    bottom: 10.5%;
+    width: 30%;
+  }
+
+  #billboard-pole {
+    height: 110px;
+  }
+
+  .bb-movie-title {
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-size: clamp(10px, 1.3vw, 13px);
+  }
+  
 </style>
 </head>
 <body>
