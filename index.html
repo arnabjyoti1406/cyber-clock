@@ -446,11 +446,12 @@
   .hud-top {
     top: 3%;
     left: 2.5%;
+    width: 28%;   /* <-- add this so the panel has real width */
   }
 
   #notif-list {
     margin-top: 0;
-    max-width: 26%;
+    max-width: 100%;  /* <-- change from 26% to 100% of .hud-top */
   }
 
   #car-wrap {
