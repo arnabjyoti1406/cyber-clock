@@ -1,7 +1,13 @@
 {
   "shown": {
-    "netflix": [],
-    "prime": [],
-    "jiohotstar": []
+    "netflix": [
+      "Revenge"
+    ],
+    "prime": [
+      "Dune"
+    ],
+    "jiohotstar": [
+      "Maaya"
+    ]
   }
 }

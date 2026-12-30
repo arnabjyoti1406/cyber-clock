@@ -1,5 +1,10 @@
 {
-  "netflix": "Aakasamlo Oka Tara",
-  "prime": "Nayyi Navelli",
-  "jiohotstar": "Ramayana: Rise of a Legend"
+  "posters": {
+    "netflix": "https://image.tmdb.org/t/p/w300/gZr9x7N980CwcOrTYyY90Y8vokf.jpg",
+    "prime": "https://image.tmdb.org/t/p/w300/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "jiohotstar": "https://image.tmdb.org/t/p/w300/tQskggc2oTrXT0hfLUn1P3q1UgY.jpg"
+  },
+  "netflix": "Revenge",
+  "prime": "Dune",
+  "jiohotstar": "Maaya"
 }
