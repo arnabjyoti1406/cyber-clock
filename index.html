@@ -142,13 +142,10 @@
   #stage[data-weather="clearing"] #sun { bottom: 28vh; opacity: 0.85; }
   #stage[data-weather="sunny"] #sun { bottom: 34vh; opacity: 1; box-shadow: 0 0 85px rgba(255, 200, 60, 0.78); }
 
-  /* HUD Layout - PORTRAIT (Default) */
+  /* HUD Layout - Left (Clock in portrait + Notifications) */
   .hud-top {
     position: absolute;
-    top: 20px; left: 22px; right: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    top: 20px; left: 22px;
     z-index: 10;
   }
 
@@ -178,7 +175,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    max-width: 320px;
+    max-width: 280px;
   }
   .notif-item {
     font-size: 12px;
@@ -190,53 +187,106 @@
     word-break: break-word;
   }
 
-  .hud-right {
-    text-align: right;
-  }
-  #date-str {
-    font-size: 14px;
-    color: #88f7ff;
-    letter-spacing: 2px;
+  /* ===== HIGHWAY BILLBOARD (Right side, mounted on a pole) ===== */
+  #billboard-wrap {
+    position: absolute;
+    right: 22px;
+    bottom: 10.5vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+    width: min(310px, 31vw);
   }
 
-  /* Top Movies Panel */
-  #movies-panel {
-    margin-top: 12px;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  #billboard-sign {
+    width: 100%;
+    background: #0a1020;
+    border: 2.5px solid #00ffff;
+    border-radius: 6px;
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.35), inset 0 0 10px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
   }
-  .movies-title {
-    font-size: 12px;
+
+  #date-str {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(10px, 1.3vw, 13px);
+    font-weight: bold;
     color: #ffdd00;
     letter-spacing: 2px;
-    border-bottom: 1px solid rgba(255, 221, 0, 0.4);
-    padding-bottom: 3px;
-    display: inline-block;
-    align-self: flex-end;
+    padding: 5px 8px;
+    background: rgba(255, 221, 0, 0.08);
+    border-bottom: 1.5px solid rgba(0, 255, 255, 0.55);
   }
-  .movie-entry {
+
+  .bb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bb-col {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    border-right: 1px solid rgba(0, 255, 255, 0.35);
   }
-  .movie-platform {
-    font-size: 10px;
+  .bb-col:last-child {
+    border-right: none;
+  }
+
+  .bb-platform {
+    font-size: clamp(8px, 0.95vw, 10px);
     color: #ff4d88;
-    letter-spacing: 1.5px;
     font-weight: bold;
+    letter-spacing: 0.8px;
+    text-align: center;
+    padding: 4px 2px;
+    background: rgba(255, 77, 136, 0.08);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.35);
+    white-space: nowrap;
   }
-  .movie-name {
-    font-size: 12px;
+
+  .bb-poster-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: #060a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .bb-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .bb-poster-fallback {
+    font-size: clamp(8px, 1vw, 10px);
     color: #e8ffff;
-    letter-spacing: 0.5px;
+    text-align: center;
+    padding: 4px;
+    line-height: 1.25;
+  }
+
+  /* Support Pole - raised higher */
+  #billboard-pole {
+    width: 24px;
+    height: 24vh;
+    min-height: 90px;
+    background: linear-gradient(90deg, #1b2438 0%, #c8d6e5 45%, #e8f1f8 55%, #1b2438 100%);
+    border-left: 1.5px solid #00ffff;
+    border-right: 1.5px solid #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
   }
 
   /* ===== RETRO CAMPER VAN ===== */
   #car-wrap {
     position: absolute;
-    left: 50%;
+    left: 46%;
     bottom: 6.5vh;
     transform: translateX(-50%);
     width: 340px;
@@ -307,7 +357,7 @@
     letter-spacing: 0.5px;
   }
 
-   /* Rear blue body panel: Assam Number Plate (snug box, top: 60%) */
+  /* Rear blue body panel: Assam Number Plate (snug box, top: 60%) */
   #license-plate {
     left: 10.5%;
     top: 58%;
@@ -326,18 +376,9 @@
     z-index: 10;
   }
 
-  /* Headlight Beam aligned directly with the front glowing lens */
+  /* Headlight Beam turned off */
   #headlight-beam {
-    position: absolute;
-    left: 88.5%;
-    top: 52%;
-    width: 48vw;
-    height: 33%;
-    background: linear-gradient(90deg, rgba(215, 252, 255, 0.72) 0%, rgba(120, 235, 255, 0.25) 45%, transparent 100%);
-    clip-path: polygon(0 44%, 100% 0%, 100% 100%, 0 56%);
-    filter: blur(2px);
-    pointer-events: none;
-    z-index: 5;
+    display: none;
   }
 
   /* Bottom Bar: Optional IG handle */
@@ -362,25 +403,30 @@
       display: none;
     }
     #sun {
-      left: 50%;
+      left: 46%;
       bottom: 29vh;
       width: min(30vh, 210px);
       height: min(30vh, 210px);
     }
     .hud-top {
-      top: 16px; left: 20px; right: 20px;
+      top: 16px; left: 20px;
     }
     #notif-list {
       margin-top: 0;
-      max-width: 26vw;
-    }
-    .hud-right {
       max-width: 24vw;
     }
     #car-wrap {
-      left: 50%;
+      left: 46%;
       bottom: 5.5vh;
-      width: min(460px, 54vw);
+      width: min(440px, 48vw);
+    }
+    #billboard-wrap {
+      right: 18px;
+      bottom: 10.5vh;
+      width: min(320px, 29vw);
+    }
+    #billboard-pole {
+      height: 26vh;
     }
   }
 </style>
@@ -402,26 +448,37 @@
       <div id="clock-top">00:00<span class="sec">00</span></div>
       <div id="notif-list"></div>
     </div>
+  </div>
 
-    <!-- Right side: Date + Top Movies -->
-    <div class="hud-right">
+  <!-- Right side: Roadside Highway Billboard on a Pole -->
+  <div id="billboard-wrap">
+    <div id="billboard-sign">
       <div id="date-str">--- // ---- -- --</div>
-      <div id="movies-panel">
-        <div class="movies-title">TOP MOVIES</div>
-        <div class="movie-entry">
-          <span class="movie-platform">NETFLIX</span>
-          <span class="movie-name" id="movie-netflix">Loading...</span>
+      <div class="bb-grid">
+        <div class="bb-col">
+          <div class="bb-platform">NETFLIX</div>
+          <div class="bb-poster-box">
+            <img class="bb-poster-img" id="poster-netflix" alt="Netflix Top Movie" />
+            <div class="bb-poster-fallback" id="movie-netflix">Loading...</div>
+          </div>
         </div>
-        <div class="movie-entry">
-          <span class="movie-platform">PRIME VIDEO</span>
-          <span class="movie-name" id="movie-prime">Loading...</span>
+        <div class="bb-col">
+          <div class="bb-platform">PRIME VIDEO</div>
+          <div class="bb-poster-box">
+            <img class="bb-poster-img" id="poster-prime" alt="Prime Video Top Movie" />
+            <div class="bb-poster-fallback" id="movie-prime">Loading...</div>
+          </div>
         </div>
-        <div class="movie-entry">
-          <span class="movie-platform">JIOHOTSTAR</span>
-          <span class="movie-name" id="movie-jiohotstar">Loading...</span>
+        <div class="bb-col">
+          <div class="bb-platform">JIOHOTSTAR</div>
+          <div class="bb-poster-box">
+            <img class="bb-poster-img" id="poster-jiohotstar" alt="JioHotstar Top Movie" />
+            <div class="bb-poster-fallback" id="movie-jiohotstar">Loading...</div>
+          </div>
         </div>
       </div>
     </div>
+    <div id="billboard-pole"></div>
   </div>
 
   <!-- Center: Retro Camper Van -->
@@ -476,8 +533,8 @@
 
       <!-- Rear red tail light -->
       <rect x="26" y="182" width="10" height="16" rx="4" fill="#ff2442"/>
-      <!-- Front glowing headlight -->
-      <ellipse cx="496" cy="186" rx="11" ry="13" fill="#e8fdff" stroke="#5ad8ff" stroke-width="3"/>
+      <!-- Front headlight (turned off / dimmed slate glass) -->
+      <ellipse cx="496" cy="186" rx="11" ry="13" fill="#4f5f75" stroke="#2c3a4f" stroke-width="3"/>
 
       <!-- Chrome Bumpers -->
       <rect x="18" y="206" width="38" height="11" rx="5.5" fill="#d4dce6" stroke="#182238" stroke-width="2.5"/>
@@ -498,7 +555,7 @@
       <circle cx="400" cy="218" r="10" fill="#4f5b72"/>
     </svg>
 
-    <!-- Live Overlay Values positioned exactly per your photo -->
+    <!-- Live Overlay Values -->
     <div class="van-text-layer">
       <div id="van-hour">00</div>
       <div id="van-minute"><span id="van-min-val">00</span><span id="van-sec">00</span></div>
@@ -568,14 +625,34 @@
     ).join('');
   };
 
-  // 5. Top Movies list from top1.json
+  function setPoster(platform, title, posterUrl) {
+    const textEl = document.getElementById('movie-' + platform);
+    const imgEl = document.getElementById('poster-' + platform);
+    if (title) textEl.textContent = title;
+    if (posterUrl) {
+      imgEl.onload = () => {
+        imgEl.style.display = 'block';
+        textEl.style.display = 'none';
+      };
+      imgEl.onerror = () => {
+        imgEl.style.display = 'none';
+        textEl.style.display = 'block';
+      };
+      imgEl.src = posterUrl;
+    } else {
+      imgEl.style.display = 'none';
+      textEl.style.display = 'block';
+    }
+  }
+
+  // 5. Top Movies & optional poster URLs from top1.json
   fetch('top1.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(j => {
       if (!j) return;
-      if (j.netflix) document.getElementById('movie-netflix').textContent = j.netflix;
-      if (j.prime) document.getElementById('movie-prime').textContent = j.prime;
-      if (j.jiohotstar) document.getElementById('movie-jiohotstar').textContent = j.jiohotstar;
+      setPoster('netflix', j.netflix, j.posters && j.posters.netflix);
+      setPoster('prime', j.prime, j.posters && j.posters.prime);
+      setPoster('jiohotstar', j.jiohotstar, j.posters && j.posters.jiohotstar);
     })
     .catch(() => {});
 </script>
