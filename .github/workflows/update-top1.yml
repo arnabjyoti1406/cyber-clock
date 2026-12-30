@@ -13,52 +13,63 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Top 10 Movies and update daily queue
+      - name: Fetch Top Movies & Posters from TMDB
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           python3 - << 'EOF'
-          import json, re, urllib.request
+          import json, os, urllib.request, urllib.parse
           from pathlib import Path
 
+          API_KEY = os.environ.get("TMDB_API_KEY", "").strip()
           STATE_FILE = Path("movies_state.json")
           OUT_FILE = Path("top1.json")
 
-          def get_html(url):
+          if not API_KEY:
+              raise SystemExit("ERROR: TMDB_API_KEY secret is missing in repo Settings.")
+
+          def fetch_json(url):
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
               with urllib.request.urlopen(req, timeout=20) as r:
-                  return r.read().decode("utf-8", errors="ignore")
+                  return json.loads(r.read().decode("utf-8"))
 
-          def top10_flixpatrol(url):
+          def get_provider_movies(provider_id):
+              # Watch provider IDs in India (watch_region=IN):
+              # Netflix: 8, Amazon Prime Video: 119, JioHotstar/Hotstar: 122
+              url = (
+                  f"https://api.themoviedb.org/3/discover/movie"
+                  f"?api_key={API_KEY}"
+                  f"&watch_region=IN"
+                  f"&with_watch_providers={provider_id}"
+                  f"&sort_by=popularity.desc"
+                  f"&page=1"
+              )
               try:
-                  html = get_html(url)
-                  m = re.search(r'TOP 10 Movies(.*?)</table>', html, re.S | re.I)
-                  section = m.group(1) if m else html
-                  titles = re.findall(r'<a[^>]+class="[^"]*hover:underline[^"]*"[^>]*>([^<]+)</a>', section)
-                  if not titles:
-                      titles = re.findall(r'<a[^>]+>([^<]+)</a>', section)
-                  cleaned = []
-                  for t in titles:
-                      t = t.strip()
-                      if t and t not in cleaned:
-                          cleaned.append(t)
-                      if len(cleaned) == 10:
-                          break
-                  return cleaned
-              except Exception:
+                  results = fetch_json(url).get("results", [])
+                  return [
+                      {
+                          "title": m.get("title", "").strip(),
+                          "poster": f"https://image.tmdb.org/t/p/w300{m['poster_path']}" if m.get("poster_path") else ""
+                      }
+                      for m in results if m.get("title")
+                  ][:10]
+              except Exception as e:
+                  print(f"Provider {provider_id} error: {e}")
                   return []
 
-          def top10_jiohotstar():
+          def get_trending_fallback():
+              url = f"https://api.themoviedb.org/3/trending/movie/day?api_key={API_KEY}"
               try:
-                  html = get_html("https://subspace.money/watch/jiohotstar/movies-to-watch")
-                  matches = re.findall(r'#(?:[1-9]|10)\.\s*([^<\n\.]+)', html)
-                  cleaned = []
-                  for t in matches:
-                      t = t.strip()
-                      if t and t not in cleaned:
-                          cleaned.append(t)
-                      if len(cleaned) == 10:
-                          break
-                  return cleaned
-              except Exception:
+                  results = fetch_json(url).get("results", [])
+                  return [
+                      {
+                          "title": m.get("title", "").strip(),
+                          "poster": f"https://image.tmdb.org/t/p/w300{m['poster_path']}" if m.get("poster_path") else ""
+                      }
+                      for m in results if m.get("title")
+                  ][:10]
+              except Exception as e:
+                  print(f"Trending fallback error: {e}")
                   return []
 
           def load_json(path, default):
@@ -69,37 +80,44 @@ jobs:
                   pass
               return default
 
-          def pick_next(top10_list, shown_list, fallback):
-              for title in top10_list[:10]:
-                  if title and title not in shown_list:
-                      shown_list.append(title)
-                      return title
-              return fallback or (top10_list[0] if top10_list else "Unavailable")
+          def pick_next(movie_list, shown_list, fallback_title, fallback_poster):
+              for item in movie_list:
+                  if item["title"] not in shown_list:
+                      shown_list.append(item["title"])
+                      return item["title"], item["poster"]
+              # If all 10 have been shown, reset queue and start fresh from #1
+              if movie_list:
+                  shown_list.clear()
+                  shown_list.append(movie_list[0]["title"])
+                  return movie_list[0]["title"], movie_list[0]["poster"]
+              return fallback_title, fallback_poster
 
           state = load_json(STATE_FILE, {"shown": {"netflix": [], "prime": [], "jiohotstar": []}})
           current = load_json(OUT_FILE, {})
+          current_posters = current.get("posters", {})
 
-          top10 = {
-              "netflix": top10_flixpatrol("https://flixpatrol.com/top10/netflix/india/"),
-              "prime": top10_flixpatrol("https://flixpatrol.com/top10/amazon-prime/india/"),
-              "jiohotstar": top10_jiohotstar()
+          trending = get_trending_fallback()
+          catalog = {
+              "netflix": get_provider_movies(8) or trending,
+              "prime": get_provider_movies(119) or trending,
+              "jiohotstar": get_provider_movies(122) or trending
           }
 
-          data = {}
-          fallbacks = {
-              "netflix": current.get("netflix", "Aakasamlo Oka Tara"),
-              "prime": current.get("prime", "Nayyi Navelli"),
-              "jiohotstar": current.get("jiohotstar", "Ramayana: Rise of a Legend")
-          }
-
+          output = {"posters": {}}
           for platform in ["netflix", "prime", "jiohotstar"]:
               shown = state.setdefault("shown", {}).setdefault(platform, [])
-              data[platform] = pick_next(top10.get(platform, []), shown, fallbacks[platform])
+              title, poster = pick_next(
+                  catalog[platform],
+                  shown,
+                  current.get(platform, "Unavailable"),
+                  current_posters.get(platform, "")
+              )
+              output[platform] = title
+              output["posters"][platform] = poster
 
-          OUT_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+          OUT_FILE.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
           STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
-          print("Top 10 fetched:", top10)
-          print("Updated top1.json:", data)
+          print("Updated top1.json:", json.dumps(output, indent=2))
           EOF
 
       - name: Commit updated JSON files
