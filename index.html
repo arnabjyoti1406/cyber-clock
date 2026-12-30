@@ -220,6 +220,21 @@
     border-bottom: 1.5px solid rgba(0, 255, 255, 0.55);
   }
 
+  /* White "Top movies" header banner */
+  #billboard-title {
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: clamp(10px, 1.35vw, 13px);
+    font-weight: bold;
+    color: #111111;
+    background: #ffffff;
+    border-top: 1.5px solid #111111;
+    border-bottom: 1.5px solid #111111;
+    padding: 3px 6px;
+    letter-spacing: 0.4px;
+  }
+
   .bb-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -270,6 +285,24 @@
     text-align: center;
     padding: 4px;
     line-height: 1.25;
+  }
+
+  /* White "Movie name" bar under each poster */
+  .bb-movie-title {
+    width: 100%;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: clamp(7px, 0.85vw, 9.5px);
+    font-weight: bold;
+    color: #111111;
+    background: #ffffff;
+    padding: 3px 4px;
+    line-height: 1.15;
+    word-break: break-word;
   }
 
   /* Support Pole - raised higher */
@@ -357,13 +390,13 @@
     letter-spacing: 0.5px;
   }
 
-  /* Rear blue body panel: Assam Number Plate (snug box, top: 60%) */
+  /* Rear blue body panel: Assam Number Plate (snug box, top: 58%) */
   #license-plate {
     left: 10.5%;
     top: 58%;
     width: auto;
     height: auto;
-    padding: 0px 2px; /* Was: 1px 4px */
+    padding: 0px 2px;
     background: #ffffff;
     color: #111111;
     border: 1px solid #1a2a6c;
@@ -454,27 +487,31 @@
   <div id="billboard-wrap">
     <div id="billboard-sign">
       <div id="date-str">--- // ---- -- --</div>
+      <div id="billboard-title">Top movies</div>
       <div class="bb-grid">
         <div class="bb-col">
           <div class="bb-platform">NETFLIX</div>
           <div class="bb-poster-box">
             <img class="bb-poster-img" id="poster-netflix" alt="Netflix Top Movie" />
-            <div class="bb-poster-fallback" id="movie-netflix">Loading...</div>
+            <div class="bb-poster-fallback" id="fallback-netflix">Loading...</div>
           </div>
+          <div class="bb-movie-title" id="movie-netflix">Loading...</div>
         </div>
         <div class="bb-col">
           <div class="bb-platform">PRIME VIDEO</div>
           <div class="bb-poster-box">
             <img class="bb-poster-img" id="poster-prime" alt="Prime Video Top Movie" />
-            <div class="bb-poster-fallback" id="movie-prime">Loading...</div>
+            <div class="bb-poster-fallback" id="fallback-prime">Loading...</div>
           </div>
+          <div class="bb-movie-title" id="movie-prime">Loading...</div>
         </div>
         <div class="bb-col">
           <div class="bb-platform">JIOHOTSTAR</div>
           <div class="bb-poster-box">
             <img class="bb-poster-img" id="poster-jiohotstar" alt="JioHotstar Top Movie" />
-            <div class="bb-poster-fallback" id="movie-jiohotstar">Loading...</div>
+            <div class="bb-poster-fallback" id="fallback-jiohotstar">Loading...</div>
           </div>
+          <div class="bb-movie-title" id="movie-jiohotstar">Loading...</div>
         </div>
       </div>
     </div>
@@ -626,22 +663,28 @@
   };
 
   function setPoster(platform, title, posterUrl) {
-    const textEl = document.getElementById('movie-' + platform);
+    const titleEl = document.getElementById('movie-' + platform);
+    const fallbackEl = document.getElementById('fallback-' + platform);
     const imgEl = document.getElementById('poster-' + platform);
-    if (title) textEl.textContent = title;
+
+    if (title) {
+      titleEl.textContent = title;
+      fallbackEl.textContent = title;
+    }
+
     if (posterUrl) {
       imgEl.onload = () => {
         imgEl.style.display = 'block';
-        textEl.style.display = 'none';
+        fallbackEl.style.display = 'none';
       };
       imgEl.onerror = () => {
         imgEl.style.display = 'none';
-        textEl.style.display = 'block';
+        fallbackEl.style.display = 'block';
       };
       imgEl.src = posterUrl;
     } else {
       imgEl.style.display = 'none';
-      textEl.style.display = 'block';
+      fallbackEl.style.display = 'block';
     }
   }
 
